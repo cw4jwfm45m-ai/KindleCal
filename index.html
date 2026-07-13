@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Today Is</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .container {
+            width: 800px;
+            height: 600px;
+            display: table-cell;
+            vertical-align: middle;
+        }
+        .header {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+        .month {
+            font-size: 48px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .date {
+            font-size: 160px;
+            font-weight: bold;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+        .day {
+            font-size: 40px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">TODAY IS</div>
+        <div class="month" id="month">JULY</div>
+        <div class="date" id="date">13</div>
+        <div class="day" id="day">MONDAY</div>
+    </div>
+
+    <script>
+        function updateCalendar() {
+            var now = new Date();
+            
+            var months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+            var days = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+            
+            document.getElementById("month").innerHTML = months[now.getMonth()];
+            document.getElementById("date").innerHTML = now.getDate();
+            document.getElementById("day").innerHTML = days[now.getDay()];
+        }
+
+        // Run immediately on load
+        updateCalendar();
+        
+        // Check and update every hour to keep it current
+        setInterval(updateCalendar, 3600000);
+    </script>
+
+</body>
+</html>
